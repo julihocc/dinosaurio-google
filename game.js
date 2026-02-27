@@ -36,28 +36,153 @@ class Dinosaur {
         ctx.fillStyle = '#535353';
         
         if (this.ducking && !this.jumping) {
-            // Dinosaurio agachado
-            ctx.fillRect(this.x, this.y + 25, this.width, this.height - 25);
-            // Cabeza
-            ctx.fillRect(this.x, this.y + 20, 30, 15);
+            this.drawDucking();
         } else {
-            // Cuerpo principal
-            ctx.fillRect(this.x, this.y, this.width, this.height);
-            // Cabeza
-            ctx.fillRect(this.x + 30, this.y - 10, 20, 20);
+            this.drawStanding();
         }
+    }
+    
+    drawStanding() {
+        const legOffset = Math.floor(frameCount / 10) % 2 === 0 ? 0 : 1;
+        
+        // Cola
+        ctx.fillStyle = '#535353';
+        ctx.beginPath();
+        ctx.moveTo(this.x - 5, this.y + 15);
+        ctx.lineTo(this.x - 12, this.y + 8);
+        ctx.lineTo(this.x - 10, this.y + 18);
+        ctx.lineTo(this.x - 5, this.y + 20);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Cuerpo principal (más orgánico)
+        ctx.beginPath();
+        ctx.ellipse(this.x + 15, this.y + 25, 15, 25, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Espalda
+        ctx.fillRect(this.x + 5, this.y + 10, 20, 15);
+        
+        // Cuello
+        ctx.fillRect(this.x + 25, this.y + 5, 10, 20);
+        
+        // Cabeza
+        ctx.beginPath();
+        ctx.ellipse(this.x + 38, this.y + 8, 12, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Hocico/pico
+        ctx.beginPath();
+        ctx.moveTo(this.x + 45, this.y + 8);
+        ctx.lineTo(this.x + 50, this.y + 10);
+        ctx.lineTo(this.x + 45, this.y + 12);
+        ctx.closePath();
+        ctx.fill();
         
         // Ojo
         ctx.fillStyle = 'white';
-        ctx.fillRect(this.x + 35, this.y - 5, 5, 5);
+        ctx.beginPath();
+        ctx.arc(this.x + 40, this.y + 6, 3, 0, Math.PI * 2);
+        ctx.fill();
         
-        // Patas (animación simple)
+        // Pupila
+        ctx.fillStyle = 'black';
+        ctx.beginPath();
+        ctx.arc(this.x + 41, this.y + 6, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Brazo pequeño
         ctx.fillStyle = '#535353';
-        const legOffset = Math.floor(frameCount / 10) % 2 === 0 ? 5 : -5;
+        ctx.fillRect(this.x + 28, this.y + 18, 4, 8);
+        ctx.fillRect(this.x + 28, this.y + 26, 6, 3);
+        
+        // Patas con animación
         if (!this.jumping) {
-            ctx.fillRect(this.x + 10 + legOffset, this.y + this.height, 8, 10);
-            ctx.fillRect(this.x + 25 - legOffset, this.y + this.height, 8, 10);
+            // Pierna trasera
+            if (legOffset === 0) {
+                ctx.fillRect(this.x + 8, this.y + 45, 6, 15);
+                ctx.fillRect(this.x + 8, this.y + 60, 8, 3);
+            } else {
+                ctx.fillRect(this.x + 8, this.y + 48, 6, 12);
+                ctx.fillRect(this.x + 8, this.y + 60, 8, 3);
+            }
+            
+            // Pierna delantera
+            if (legOffset === 1) {
+                ctx.fillRect(this.x + 18, this.y + 45, 6, 15);
+                ctx.fillRect(this.x + 18, this.y + 60, 8, 3);
+            } else {
+                ctx.fillRect(this.x + 18, this.y + 48, 6, 12);
+                ctx.fillRect(this.x + 18, this.y + 60, 8, 3);
+            }
+        } else {
+            // Patas en posición de salto
+            ctx.fillRect(this.x + 10, this.y + 45, 6, 12);
+            ctx.fillRect(this.x + 10, this.y + 57, 8, 3);
+            ctx.fillRect(this.x + 20, this.y + 45, 6, 12);
+            ctx.fillRect(this.x + 20, this.y + 57, 8, 3);
         }
+        
+        // Detalles decorativos (líneas en la espalda)
+        ctx.strokeStyle = '#3a3a3a';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(this.x + 8, this.y + 12);
+        ctx.lineTo(this.x + 10, this.y + 15);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(this.x + 12, this.y + 12);
+        ctx.lineTo(this.x + 14, this.y + 15);
+        ctx.stroke();
+    }
+    
+    drawDucking() {
+        // Cola en posición agachado
+        ctx.fillStyle = '#535353';
+        ctx.beginPath();
+        ctx.moveTo(this.x - 5, this.y + 30);
+        ctx.lineTo(this.x - 12, this.y + 28);
+        ctx.lineTo(this.x - 10, this.y + 35);
+        ctx.lineTo(this.x - 5, this.y + 35);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Cuerpo agachado
+        ctx.fillRect(this.x + 5, this.y + 28, 35, 18);
+        
+        // Cabeza agachada
+        ctx.beginPath();
+        ctx.ellipse(this.x + 40, this.y + 30, 12, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Hocico
+        ctx.beginPath();
+        ctx.moveTo(this.x + 48, this.y + 30);
+        ctx.lineTo(this.x + 52, this.y + 32);
+        ctx.lineTo(this.x + 48, this.y + 34);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Ojo
+        ctx.fillStyle = 'white';
+        ctx.beginPath();
+        ctx.arc(this.x + 42, this.y + 28, 3, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.fillStyle = 'black';
+        ctx.beginPath();
+        ctx.arc(this.x + 43, this.y + 28, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Brazo
+        ctx.fillStyle = '#535353';
+        ctx.fillRect(this.x + 30, this.y + 32, 4, 6);
+        
+        // Patas agachadas
+        ctx.fillRect(this.x + 10, this.y + 43, 6, 8);
+        ctx.fillRect(this.x + 10, this.y + 51, 8, 3);
+        ctx.fillRect(this.x + 22, this.y + 43, 6, 8);
+        ctx.fillRect(this.x + 22, this.y + 51, 8, 3);
     }
 
     jump() {
